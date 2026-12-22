@@ -42,7 +42,9 @@ get('grid').onclick=e=>{
 }
 get('compare').onclick=()=>viewer([...picked],true)
 function viewer(group,compare,extra){
- modal(compare?'Compare players':'Player photos','<p>'+(extra?'Choose whom to replace with '+extra.name+'.':compare&&group.length<2?'Select the + on '+(group.length?'one more card':'two player cards')+' to compare photos side by side.':'Camera angle and posture can affect how long a stick looks.')+'</p><div id="views"></div>')
+ const prompt=extra?'Choose whom to replace with '+extra.name+'.':compare&&group.length<2?'Select the + on '+(group.length?'one more card':'two player cards')+' to compare photos side by side.':''
+ const note='<small style="text-align:center;margin-top:10px;line-height:1.4">Camera angle and posture can affect how long a stick looks.</small>'
+ modal(compare?'Compare players':'Player photos',(prompt?'<p>'+prompt+'</p>':'')+'<div id="views"></div>'+(prompt?'':note))
  group.forEach(p=>{
  const a=document.createElement('article');get('views').append(a)
  const count=p.pics.length
