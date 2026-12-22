@@ -18,7 +18,10 @@
 }
 .intro{position:relative;padding:clamp(28px,3.4vw,48px) 0}
 .hero-player{position:absolute;right:0;top:5%;width:47%;height:90%;object-fit:contain;pointer-events:none}
-.kicker{display:flex;align-items:center;gap:10px;color:#cfdee5;font:700 12px/1.2 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.kicker{display:flex;align-items:center;gap:10px;color:#cfdee5;font:700 24px/1.2 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:900px){.kicker{letter-spacing:.075em}}
+@media(max-width:540px){.kicker span span{display:block}.kicker::before{align-self:flex-start;margin-top:7px}}
+@media(max-width:355px){.intro .kicker{letter-spacing:.02em}.kicker::before{display:none}}
 .kicker::before{content:"";width:28px;height:9px;transform:skewX(-20deg);background:repeating-linear-gradient(90deg,#ff635b 0 6px,transparent 6px 9px)}
 .intro h1{max-width:52%;font-size:clamp(66px,6.9vw,104px);line-height:.92;letter-spacing:-.025em;margin:14px 0 16px}
 .intro h1 span{display:block;color:#ff635b}
@@ -26,7 +29,7 @@
 @media(max-width:760px){
   .hero::before{clip-path:polygon(0 0,63% 0,52% 100%,0 100%)}
   .intro{padding:26px 0}
-  .kicker{gap:6px;font-size:9px;letter-spacing:.08em}
+  .kicker{gap:6px;font-size:18px;letter-spacing:.08em}
   .kicker::before{width:18px;height:7px}
   .intro h1{font-size:clamp(36px,8.7vw,60px);margin:12px 0}
   .intro p{width:49%;font-size:14px}
@@ -43,7 +46,7 @@ article:has(.thumbs) figure img{height:clamp(180px,calc(90dvh - 375px),48dvh)}
 @media(max-width:760px){.thumbs{gap:5px}.thumbs button{width:44px;height:44px}article:has(.thumbs) figure img{height:clamp(165px,calc(90dvh - 350px),40dvh)}}
 </style></head>
 <body><header><nav><a class="brand" href="./" aria-label="Cut Hockey Sticks.com home"><svg aria-hidden="true" viewBox="0 0 48 48" stroke-width="4"><path stroke="#da231c" d="M8 5l24 35h11v-5h-9M40 5L16 40H5v-5h9"/><ellipse cx="24" cy="37" rx="4" ry="1.5" fill="black" stroke-width="2"/></svg><span><b>Cut</b> Hockey Sticks<span class="suffix">.com</span></span></a><div class="row"><button class="plain" id="guide" aria-label="How to compare"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7v.5"/></svg><span>How it works</span></button><button class="black" id="compare"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="8" height="16" rx="1"/><rect x="14" y="4" width="8" height="16" rx="1"/></svg><div id="total">Compare (0)</div></button></div></nav></header>
-<div class="hero"><div class="intro"><div class="kicker">Hockey Hall of Fame</div><h1>Stick Length<span>Archive</span></h1><p>Explore and compare the stick lengths of hockey’s greatest players through archival photos.</p><img class="hero-player" src="header.png" width="1723" height="1266" alt="" fetchpriority="high"></div></div>
+<div class="hero"><div class="intro"><div class="kicker"><span>Hockey <span>Hall of Fame</span></span></div><h1>Stick Length<span>Archive</span></h1><p>Explore and compare the stick lengths of hockey’s greatest players through archival photos.</p><img class="hero-player" src="header.png" width="1723" height="1266" alt="" fetchpriority="high"></div></div>
 <main><div class="tools"><label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M16 16l5 5"/></svg><input type="search" placeholder="Search players" aria-label="Search players" id="query"></label>
 <select id="position" aria-label="Position"><option value="">All positions</option><option>Forward</option><option>Defense</option></select>
 <select id="era" aria-label="Induction decade"><option value="">Induction era</option><option>1970s</option><option>1980s</option><option>1990s</option><option>2000s</option><option>2010s</option><option>2020s</option></select>
