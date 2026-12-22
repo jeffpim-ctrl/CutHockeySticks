@@ -7,7 +7,7 @@ function render(){
  if(sort.endsWith('class'))list.sort((a,b)=>a.year==='Future'?1:b.year==='Future'?-1:(a.year-b.year)*(sort==='Latest class'?-1:1))
  get('count').textContent=list.length+' player'+(list.length===1?'':'s')
  get('clear').hidden=!q&&!pos&&!era&&col==='Hall of Fame'&&sort==='Featured'
- get('grid').innerHTML=list.map((p,i)=>'<div class="card" data-id="'+players.indexOf(p)+'"><button class="profile"><img class="'+(["Chris Chelios","Mark Howe","Cam Neely","Brett Hull","Bryan Trottier","Guy Lafleur","Patrice Bergeron","Paul Kariya","Wayne Gretzky","Brendan Shanahan","Alexander Ovechkin","Mike Bossy","Marcel Dionne","Jari Kurri","Bobby Orr","Dino Ciccarelli","Mario Lemieux"].includes(p.name)?"full-photo":"")+'" '+(i>7?'loading="lazy"':'')+' src="'+p.pics[0]+'" alt=""><strong>'+p.name+'</strong><small>'+meta(p)+'</small></button><button class="plus"></button></div>').join('')||'<div class="empty">No players match these filters. Try another name or reset the filters.</div>'
+ get('grid').innerHTML=list.map((p,i)=>'<div class="card" data-id="'+players.indexOf(p)+'"><button class="profile"><img class="'+(["Glenn Anderson","Mark Messier","Chris Chelios","Mark Howe","Cam Neely","Brett Hull","Bryan Trottier","Guy Lafleur","Patrice Bergeron","Paul Kariya","Wayne Gretzky","Brendan Shanahan","Alexander Ovechkin","Mike Bossy","Marcel Dionne","Jari Kurri","Bobby Orr","Dino Ciccarelli","Mario Lemieux"].includes(p.name)?"full-photo":"")+'" '+(i>7?'loading="lazy"':'')+' src="'+p.pics[0]+'" alt=""><strong>'+p.name+'</strong><small>'+meta(p)+'</small></button><button class="plus"></button></div>').join('')||'<div class="empty">No players match these filters. Try another name or reset the filters.</div>'
  refresh()
 }
 function refresh(){
